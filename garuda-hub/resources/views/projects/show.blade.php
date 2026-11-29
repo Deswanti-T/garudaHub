@@ -43,5 +43,29 @@
         <p>Proposal: <textarea name="proposal"></textarea></p>
         <button type="submit">Kirim</button>
     </form>
+    <h2>Rating Developer</h2>
+    @if ($project->rating)
+        <p>Nilai: {{ $project->rating->nilai }} / 5</p>
+        @if ($project->rating->ulasan)
+            <p>Ulasan: {{ $project->rating->ulasan }}</p>
+        @endif
+    @else
+        <p>Belum ada rating.</p>
+    @endif
+
+    @if (auth()->id() === $project->client_id && $project->bids->where('is_winner', true)->count())
+        <form method="POST" action="{{ route('ratings.store', $project) }}">
+            @csrf
+            <p>Nilai (1-5):
+                <select name="nilai">
+                    @for ($i = 1; $i <= 5; $i++)
+                        <option value="{{ $i }}">{{ $i }}</option>
+                    @endfor
+                </select>
+            </p>
+            <p>Ulasan: <textarea name="ulasan"></textarea></p>
+            <button type="submit">Kirim Rating</button>
+        </form>
+    @endif
 </body>
 </html>
