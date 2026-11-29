@@ -17,4 +17,5 @@ Route::middleware('auth')->group(function () {
     Route::post('projects/{project}/bids', [BidController::class, 'store'])->name('bids.store');
     Route::patch('bids/{bid}/winner', [BidController::class, 'pickWinner'])->name('bids.winner');
     Route::delete('bids/{bid}', [BidController::class, 'destroy'])->name('bids.destroy');
+    Route::post('projects/{project}/rating', [\App\Http\Controllers\RatingController::class, 'store'])->name('ratings.store');
 });
