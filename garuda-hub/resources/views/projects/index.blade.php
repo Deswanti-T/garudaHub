@@ -5,7 +5,7 @@
     <title>Garuda-Hub</title>
 </head>
 <body>
-    <h1>Daftar Proyek</h1>
+    <h1>Daftar Proyek Terbuka</h1>
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit">Logout</button>
