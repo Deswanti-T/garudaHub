@@ -16,4 +16,4 @@ COPY garuda-hub/ .
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && chown -R www-data:www-data storage bootstrap/cache
 
-CMD sh -c 'sed -i "s/Listen 80/Listen ${PORT:-80}/" /etc/apache2/ports.conf && sed -i "s/:80>/:${PORT:-80}>/" /etc/apache2/sites-available/000-default.conf && php artisan migrate --force && if [ "$RUN_SEED" = "true" ]; then php artisan db:seed --class=GarudaSeeder --force; fi && apache2-foreground'
+CMD sh -c 'sed -i "s/Listen 80/Listen ${PORT:-80}/" /etc/apache2/ports.conf && sed -i "s/:80>/:${PORT:-80}>/" /etc/apache2/sites-available/000-default.conf && touch database/database.sqlite && php artisan migrate --force && if [ "$RUN_SEED" = "true" ]; then php artisan db:seed --class=GarudaSeeder --force; fi && chown -R www-data:www-data database storage bootstrap/cache && apache2-foreground'
