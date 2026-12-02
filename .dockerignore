@@ -1,0 +1,5 @@
+garuda-hub/vendor
+garuda-hub/node_modules
+garuda-hub/.env
+garuda-hub/storage/logs/*
+.git
